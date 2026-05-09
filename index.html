@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Eternal Love - 2th Anniversary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a0d1a 50%, #0f0f23 100%);
+            color: #f8f5f2;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Cinematic Opening */
+        .intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, #2d1b69 0%, #000000 70%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease-out 4s;
+        }
+
+        .intro.fade-out {
+            opacity: 0;
+        }
+
+        .intro h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 700;
+            text-align: center;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+            position: relative;
+        }
+
+        .intro h1::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #e8b4b8, transparent);
+            animation: glowLine 2s ease-in-out infinite;
+        }
+
+        .intro .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s forwards;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glowLine {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%) scaleX(1); }
+            50% { opacity: 1; transform: translateX(-50%) scaleX(1.2); }
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .main-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Hearts */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .heart {
+            position: absolute;
+            color: #e8b4b8;
+            font-size: 1.2rem;
+            opacity: 0.6;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0.8;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #f8f5f2, #e8b4b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 0.5s forwards;
+        }
+
+        .hero .date {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: #b8a9a9;
+            letter-spacing: 0.2em;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease-out 1s forwards;
+        }
+
+        /* Love Letter */
+        .love-letter{
+    max-width:700px;
+    margin:100px auto;
+    padding:40px;
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    opacity:1;
+}
+
+        .love-letter.show {
+            opacity: 0;
+            transform: translateY(0);
+        }
+
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 22px;
+            z-index: 3;
+            opacity: 0.3;
+        }
+
+        .letter-content{
+    text-align:center;
+    font-size:1.2rem;
+    line-height:2;
+    color:white(173, 95%, 50%, 0.062);
+}
+
+.letter-content p{
+    margin-bottom:20px;
+    animation:fadeText 1s forwards;
+}
+
+@keyframes fadeText{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+        
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 8rem 2rem;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .cta h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            opacity: 0.8;
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: rgba(232, 180, 184, 0.2);
+            border: 1px solid rgba(232, 180, 184, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            background: rgba(232, 180, 184, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .love-letter {
+                margin: 4rem 1rem;
+                padding: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .hero {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(214, 17, 17, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#e8b4b8, #d4a5a5);
+            border-radius: 4px;
+        }
+
+        body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url('gambarkita.jpg') center/cover;
+    opacity:0.08;
+    animation:zoomBg 20s ;
+}
+
+@keyframes zoomBg{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.1);
+    }
+}
+
+.gallery-item{
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.quotes{
+    text-align:center;
+    padding:40px;
+    font-size:1.4rem;
+    font-style:italic;
+    opacity:0.7;
+    animation:fadeQuote 4s infinite;
+}
+
+@keyframes fadeQuote{
+    0%,100%{opacity:0.3;}
+    50%{opacity:1;}
+}
+    </style>
+</head>
+<body>
+    <!-- Cinematic Intro -->
+    <div class="intro" id="intro">
+        <h1>Forever</h1>
+        <div class="subtitle">To the love that grows stronger every year</div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Hero -->
+        <section class="hero">
+            <h2>Happy Anniversary</h2>
+            <div class="date">2 Years of Love · May 10, 2026</div>
+        </section>
+        <!-- Love Letter -->
+        <div class="love-letter">
+    <div class="letter-content">
+
+        <p>My love,</p>
+
+        <p>
+            Every moment with you feels like a beautiful dream 
+            I never want to wake up from.
+        </p>
+
+        <p>
+            In your eyes, I found peace.
+        </p>
+
+        <p>
+            Happy Anniversary ❤️
+        </p>
+
+    </div>
+</div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta fade-in">
+            <h4>To Many More Years</h4>
+            <p>Together we create magic. Here's to loving you today, tomorrow, and always.</p>
+        </section>
+    </div>
+
+    <!-- Music Toggle -->
+    <div class="music-toggle" id="musicToggle">
+        <i class="fas fa-music" id="musicIcon"></i>
+    </div>
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+
+    <div class="quotes">
+    “I still fall for you every single day.”
+</div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic"  loop>
+        <source src="Lagu.mp4" type="audio/mpeg">
+        <!-- Replace with your romantic piano/instrumental track -->
+    </audio>
+
+    <script>
+        // Cinematic Intro
+        setTimeout(() => {
+            document.body.addEventListener('click', () => {
+    bgMusic.play();
+}, { once: true });
+            document.getElementById('intro').classList.add('fade-out');
+            document.getElementById('mainContent').classList.add('show');
+            startHearts();
+            document.body.style.overflow = 'auto';
+        }, 5000);
+
+        // Floating Hearts
+        function startHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 0.5 + 1) + 'rem';
+                heartsContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 7000);
+            }, 300);
+        }
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Gallery stagger animation
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Music Toggle
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicIcon.className = 'fas fa-music';
+                isPlaying = false;
+            } else {
+                bgMusic.play().catch(e => console.log('Autoplay prevented'));
+                musicIcon.className = 'fas fa-pause';
+                isPlaying = true;
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Parallax effect on hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Letter typing effect completion
+        setTimeout(() => {
+            document.querySelectorAll('.letter-content p').forEach(p => {
+                p.style.animation = 'none';
+            });
+        }, 8000);
+    </script>
+</body>
+</html>
